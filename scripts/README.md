@@ -272,6 +272,14 @@ The generated README uses collapsible `<details>` elements for better navigation
 - Supports dark/light mode variants
 - Used for README badges and documentation
 
+### 15. `maintenance/search_resources.py`
+**Purpose**: Keyword/category search over `THE_RESOURCES_TABLE.csv` from the command line
+**Usage**: `make search QUERY="hooks" CATEGORY="Hooks" ACTIVE_ONLY=1 LIMIT=10` or `python -m scripts.maintenance.search_resources "hooks"`
+**Features**:
+- Case-insensitive substring match against name, description, category, sub-category, and author
+- Optional `--category` filter and `--active-only` flag
+- `--limit` to cap output; prints how many total matches exist
+
 ## Workflow Integration
 
 ### Primary Workflow (GitHub Issues)

@@ -7,7 +7,7 @@ else
 endif
 SCRIPTS_DIR := ./scripts
 
-.PHONY: help validate validate-single validate-toc test coverage generate generate-toc-assets test-regenerate test-regenerate-no-cleanup test-regenerate-allow-diff test-regenerate-cycle docs-tree docs-tree-check download-resources add_resource add-category sort format format-check generate-resource-id mypy ci clean clean-all
+.PHONY: help validate validate-single validate-toc search test coverage generate generate-toc-assets test-regenerate test-regenerate-no-cleanup test-regenerate-allow-diff test-regenerate-cycle docs-tree docs-tree-check download-resources add_resource add-category sort format format-check generate-resource-id mypy ci clean clean-all
 
 help:
 	@echo "Available commands:"
@@ -15,6 +15,7 @@ help:
 	@echo "  make validate          - Validate all links in the resource CSV"
 	@echo "  make validate-single URL=<url> - Validate a single resource URL"
 	@echo "  make validate-toc      - Validate TOC anchors against GitHub HTML"
+	@echo "  make search QUERY=<keyword> - Search the resource CSV from the command line"
 	@echo "  make test              - Run validation tests on test CSV"
 	@echo "  make coverage          - Run pytest with coverage reports"
 	@echo "  make mypy              - Run mypy type checks"
@@ -40,6 +41,7 @@ help:
 	@echo "  make add-category ARGS='--name \"My Category\" --prefix mycat --icon 🎯'"
 	@echo "  make validate-github   - Run validation in GitHub Action mode (JSON output)"
 	@echo "  make validate MAX_LINKS=N - Limit validation to N links"
+	@echo "  make search QUERY='hooks' CATEGORY='Hooks' ACTIVE_ONLY=1 LIMIT=10"
 	@echo "  make download-resources CATEGORY='Category Name' - Download specific category"
 	@echo "  make download-resources LICENSE='MIT' - Download resources with specific license"
 	@echo "  make download-resources MAX_DOWNLOADS=N - Limit downloads to N resources"
@@ -70,6 +72,10 @@ validate-single:
 		exit 1; \
 	fi
 	@$(PYTHON) -m scripts.validation.validate_single_resource "$(URL)" $(if $(SECONDARY),--secondary "$(SECONDARY)") $(if $(NAME),--name "$(NAME)")
+
+# Search the resource CSV by keyword and/or category
+search:
+	@$(PYTHON) -m scripts.maintenance.search_resources $(if $(QUERY),"$(QUERY)") $(if $(CATEGORY),--category "$(CATEGORY)") $(if $(ACTIVE_ONLY),--active-only) $(if $(LIMIT),--limit $(LIMIT))
 
 # Validate TOC anchors against GitHub HTML (requires .claude/root-readme-html-article-body.html)
 validate-toc:
